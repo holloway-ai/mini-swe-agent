@@ -1,12 +1,17 @@
 {
 	"name": "Ada mini-SWE-Agent Codespace",
-	"build": { "dockerfile": "Dockerfile" },
+	"build": { "dockerfile": "Dockerfile",
+    "context": ".." },
 	"features": {
 		"ghcr.io/devcontainers/features/git-lfs:1": {},
 		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
 	},
-
-	"postCreateCommand": "uv pip install --system -e .[dev]",
-  	"remoteUser": "vscode"
-	
+    "customizations": {
+      "vscode": {
+        "settings": {},
+        "extensions": ["ms-python.python", "charliermarsh.ruff"]
+      }
+    },
+	"mounts": ["source=${localWorkspaceFolderBasename}-pixi,target=${containerWorkspaceFolder}/.pixi,type=volume"],
+    "postCreateCommand": "sudo chown vscode .pixi && pixi install"
 }

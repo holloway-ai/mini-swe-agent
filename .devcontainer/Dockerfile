@@ -1,4 +1,13 @@
-FROM mcr.microsoft.com/vscode/devcontainers/miniconda:0-3
-RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | gpg --dearmor > /usr/share/keyrings/yarn-archive-keyring.gpg \
-    && chmod a+r /usr/share/keyrings/yarn-archive-keyring.gpg
-RUN conda install -y -c conda-forge uv && conda clean -afy 
+FROM mcr.microsoft.com/devcontainers/base:jammy
+
+ARG PIXI_VERSION=v0.45.0
+
+RUN curl -L -o /usr/local/bin/pixi -fsSL --compressed "https://github.com/prefix-dev/pixi/releases/download/${PIXI_VERSION}/pixi-$(uname -m)-unknown-linux-musl" \
+    && chmod +x /usr/local/bin/pixi \
+    && pixi info
+
+# set some user and workdir settings to work nicely with vscode
+USER vscode
+WORKDIR /home/vscode
+
+RUN echo 'eval "$(pixi completion -s bash)" && eval "$(pixi shell-hook)"' >> /home/vscode/.bashrc
