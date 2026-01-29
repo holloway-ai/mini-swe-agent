@@ -1,0 +1,11 @@
+{
+	"name": "Ada mini-SWE-Agent Codespace",
+	"build": { "dockerfile": "Dockerfile" },
+	"features": {
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {}
+	},
+
+	"postCreateCommand": "uv pip install --system -e .[dev]",
+  	"remoteUser": "vscode"
+	
+}
